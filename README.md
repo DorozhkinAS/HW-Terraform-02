@@ -69,7 +69,9 @@ variable "vm_web_fraction" {
   type        = number
   default     = 5
 }
+
 ```
+
 Переменные внесены в main.tf:  
 
 <img width="602" height="830" alt="image" src="https://github.com/user-attachments/assets/8b8d1d7f-e610-449e-8abc-91c1dac005b4" />
@@ -91,6 +93,7 @@ variable "vm_web_fraction" {
 3. Примените изменения.
 
 НЕ УДАЁТСЯ ВЫПОЛНИТЬ:  
+
 ![image](https://github.com/AndrewAche/HW_ALL/assets/121398221/ad552217-0400-4c34-9499-528c048ebe63)  
 
 main.tf  
@@ -280,9 +283,24 @@ variable "vm_db_fraction" {
 
 ОТВЕТ:  
 
+```
+output "app_server_public_ips" {
+  value = yandex_compute_instance.app_vm[*].network_interface[0].nat_ip_address
+}
 
----
+output "main_subnet_id" {
+  value       = module.vpc_network.subnet_id
+}
 
+output "main_vpc_id" {
+  value       = module.vpc_network.network_id
+}
+
+output "app_security_group_ids" {
+  value       = module.vpc_network.security_group_ids
+}
+
+```
 
 ### Задание 5
 
